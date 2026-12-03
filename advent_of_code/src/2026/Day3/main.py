@@ -73,6 +73,10 @@ def run_tests():
     assert main(raw=files["test10"], part=1) == 30
     assert main(raw=files["test11"], part=2) == 196
     
+    # solutions
+    print("\nRunning Solutions:")
+    assert main(raw=files["input"], part=1) == 270
+    assert main(raw=files["input"], part=2) == 821    
 
 def solve():
     print("\nSolving:")
