@@ -68,9 +68,9 @@ def run_tests():
     assert main(raw=files["test"], part=2) == "edebcaac"
     
     # # solutions
-    # print("\nRunning Solutions:")
-    # assert main(raw=files["input"], part=1) == "10364,15127"
-    # assert main(raw=files["input"], part=2) == "17387,11625"
+    print("\nRunning Solutions:")
+    assert main(raw=files["input"], part=1) == "ngtrwmtgjwmkktrw"
+    assert main(raw=files["input"], part=2) == "ggmkngjwrtkngjmw"
 
 
 def solve():
