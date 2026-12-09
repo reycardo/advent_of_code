@@ -10,14 +10,14 @@ files = get_txt_files(__file__)
 #########
 
 class TraceType(Enum):
-    DAMAGED = "."
-    VERTICAL = "|"
-    HORIZONTAL = "-"
-    BEND_UP_RIGHT = "L"
-    BEND_UP_LEFT = "J"
-    BEND_DOWN_LEFT = "7"
-    BEND_DOWN_RIGHT = "F"
-    OBSTRUCTION = "#"
+    DAMAGED = "·"
+    VERTICAL = "│"
+    HORIZONTAL = "─"
+    BEND_UP_RIGHT = "└"
+    BEND_UP_LEFT = "┘"
+    BEND_DOWN_LEFT = "┐"
+    BEND_DOWN_RIGHT = "┌"
+    OBSTRUCTION = "█"
 
 PRINT_TIMES = {
     TraceType.VERTICAL: 2,
@@ -86,7 +86,7 @@ class Puzzle:
         self.input_parsed = [
             [Trace(trace, (y, x)) for y, trace in enumerate(row)]
             for x, row in enumerate(self.input)
-        ]
+        ]        
         
 
     def get_trace(self, x, y):
@@ -273,10 +273,13 @@ class Puzzle:
             return self.solve_part2()
 
 
+GLYPHS = str.maketrans(".#7FLJ-|", "·█┐┌└┘─│")
+
+
 @timing_decorator
 def main(raw, part):
     text_input = read_input(raw)
-    input_parsed = [i if i else "" for i in text_input]
+    input_parsed = [i.translate(GLYPHS) if i else "" for i in text_input]
     puzzle = Puzzle(input_parsed)
     return puzzle.solve(part)
 
