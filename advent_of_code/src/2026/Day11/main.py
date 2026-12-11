@@ -120,7 +120,10 @@ def run_tests():
     print("\nRunning Tests:")    
     assert main(raw=files["test"], part=1) == 3545
     assert main(raw=files["test"], part=2) == 40
-
+    
+    print("\nRunning Solutions:")
+    assert main(raw=files["input"], part=1) == 35083925
+    assert main(raw=files["input"], part=2) == 133742684096692
 
 def solve():
     print("\nSolving:")
